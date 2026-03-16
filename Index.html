@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>名片管家</title>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700&family=Google+Sans+Mono&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Meadow green palette */
+  --g50:  #f1f8f1;
+  --g100: #dff0de;
+  --g200: #b8ddb6;
+  --g300: #86c484;
+  --g400: #5aab58;
+  --g500: #3d9140;
+  --g600: #2d7a30;
+  --g700: #1e6121;
+
+  --bg: #f8faf8;
+  --surface: #ffffff;
+  --surface2: #f4f8f4;
+  --border: #e0ece0;
+  --border2: #c8dec8;
+
+  --txt: #1a2e1a;
+  --txt2: #3d5c3d;
+  --txt3: #6a8a6a;
+  --txt4: #9ab29a;
+
+  --primary: #3d9140;
+  --primary-dark: #2d7a30;
+  --primary-light: #dff0de;
+  --primary-hover: #f1f8f1;
+
+  --red: #d93025;
+  --red-bg: #fce8e6;
+  --blue: #1a73e8;
+  --blue-bg: #e8f0fe;
+  --amber: #f29900;
+  --amber-bg: #fef7e0;
+
+  --shadow-sm: 0 1px 3px rgba(60,100,60,.12), 0 1px 2px rgba(60,100,60,.08);
+  --shadow-md: 0 4px 12px rgba(60,100,60,.10), 0 2px 6px rgba(60,100,60,.07);
+  --shadow-lg: 0 8px 28px rgba(60,100,60,.12), 0 4px 12px rgba(60,100,60,.08);
+
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-xl: 24px;
+  --r-full: 9999px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: var(--bg); color: var(--txt); font-family: 'Noto Sans TC', sans-serif; }
+
+/* ── TOPBAR ── */
+.topbar {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 0;
+  padding: 0 24px;
+  height: 64px;
+  box-shadow: var(--shadow-sm);
+}
+
+.logo-area {
+  display: flex; align-items: center; gap: 12px;
+  padding-right: 32px;
+  border-right: 1px solid var(--border);
+  margin-right: 8px;
+}
+
+.logo-icon {
+  width: 40px; height: 40px;
+  background: linear-gradient(135deg, var(--g400), var(--g600));
+  border-radius: var(--r-md);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.logo-name {
+  font-family: 'Google Sans', sans-serif;
+  font-size: 20px; font-weight: 600;
+  color: var(--txt);
+  letter-spacing: -.3px;
+}
+
+.logo-name span { color: var(--primary); }
+
+.topbar-spacer { flex: 1; }
+
+.api-pill {
+  display: flex; align-items: center; gap: 6px;
+  padding: 6px 14px;
+  border-radius: var(--r-full);
+  font-size: 12px;
+  font-family: 'Google Sans', sans-serif;
+  font-weight: 500;
+  cursor: default;
+  transition: all .2s;
+}
+
+.api-pill.on {
+  background: var(--primary-light);
+  color: var(--g700);
+  border: 1px solid var(--g200);
+}
+
+.api-pill.off {
+  background: var(--amber-bg);
+  color: #7a4f00;
+  border: 1px solid #fad99c;
+}
+
+.dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+}
+
+.api-pill.on .dot { background: var(--primary); }
+.api-pill.off .dot { background: var(--amber); }
+
+/* ── NAV ── */
+.nav {
+  display: flex;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 0 24px;
+  gap: 0;
+}
+
+.nav-btn {
+  display: flex; align-items: center; gap: 8px;
+  padding: 0 20px; height: 48px;
+  font-family: 'Google Sans', sans-serif;
+  font-size: 13px; font-weight: 500;
+  color: var(--txt3);
+  border: none; background: none; cursor: pointer;
+  border-bottom: 3px solid transparent;
+  transition: all .15s; white-space: nowrap;
+  position: relative;
+}
+
+.nav-btn:hover { color: var(--primary); background: var(--primary-hover); }
+.nav-btn.on { color: var(--primary); border-bottom-color: var(--primary); }
+
+.nav-badge {
+  background: var(--primary);
+  color: #fff;
+  font-size: 10px; font-weight: 600;
+  padding: 1px 6px;
+  border-radius: var(--r-full);
+  line-height: 16px;
+}
+
+/* ── LAYOUT ── */
+.page { max-width: 1040px; margin: 0 auto; padding: 28px 24px; }
+.panel { display: none; }
+.panel.on { display: block; animation: fadeUp .2s ease; }
+@keyframes fadeUp { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:translateY(0); } }
+
+/* ── CARDS ── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 20px;
+}
+
+.card-header {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 20px;
+}
+
+.card-icon {
+  width: 36px; height: 36px;
+  border-radius: var(--r-sm);
+  background: var(--primary-light);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.card-title {
+  font-family: 'Google Sans', sans-serif;
+  font-size: 15px; font-weight: 600;
+  color: var(--txt);
+}
+
+.card-sub {
+  font-size: 12px; color: var(--txt3);
+  margin-top: 1px;
+}
+
+/* ── TWO COLUMN ── */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+@media(max-width:720px) { .two-col { grid-template-columns: 1fr; } }
+
+/* ── UPLOAD ZONE ── */
+.upzone {
+  border: 2px dashed var(--border2);
+  border-radius: var(--r-lg);
+  padding: 40px 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: all .2s;
+  background: var(--g50);
+}
+
+.upzone:hover, .upzone.drag {
+  border-color: var(--primary);
+  background: var(--primary-light);
+}
+
+.upzone-icon { font-size: 40px; display: block; margin-bottom: 12px; }
+
+.upzone-title {
+  font-family: 'Google Sans', sans-serif;
+  font-size: 15px; font-weight: 500;
+  color: var(--txt2);
+  margin-bottom: 4px;
+}
+
+.upzone-sub { font-size: 12px; color: var(--txt3); }
+.upzone-sub b { color: var(--primary); }
+
+.prevwrap {
+  position: relative;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.prevwrap img { width: 100%; max-height: 200px; object-fit: cover; display: block; }
+
+.prevclear {
+  position: absolute; top: 8px; right: 8px;
+  background: rgba(255,255,255,.9);
+  border: 1px solid var(--border);
+  border-radius: var(--r-full);
+  width: 28px; height: 28px;
+  cursor: pointer; font-size: 13px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--txt2); box-shadow: var(--shadow-sm);
+  transition: all .15s;
+}
+
+.prevclear:hover { background: var(--red-bg); color: var(--red); }
+
+/* ── FORM ── */
+.fgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.fg { display: flex; flex-direction: column; gap: 4px; }
+.fg.s2 { grid-column: 1/-1; }
+
+.fl {
+  font-size: 11px; font-weight: 500;
+  color: var(--txt3);
+  letter-spacing: .3px;
+  text-transform: uppercase;
+}
+
+.fi {
+  background: var(--surface);
+  border: 1.5px solid var(--border2);
+  border-radius: var(--r-sm);
+  padding: 10px 14px;
+  font-family: 'Noto Sans TC', sans-serif;
+  font-size: 13px; color: var(--txt);
+  outline: none; width: 100%;
+  transition: border-color .15s, box-shadow .15s;
+}
+
+.fi:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(61,145,64,.12);
+}
+
+.fi::placeholder { color: var(--txt4); }
+select.fi { cursor: pointer; }
+
+/* ── BUTTONS ── */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  padding: 9px 20px;
+  border-radius: var(--r-full);
+  border: none; cursor: pointer;
+  font-family: 'Google Sans', sans-serif;
+  font-size: 13px; font-weight: 500;
+  transition: all .15s; white-space: nowrap;
+  letter-spacing: .1px;
+}
+
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+  box-shadow: var(--shadow-sm);
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--primary-dark);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-tonal {
+  background: var(--primary-light);
+  color: var(--g700);
+}
+.btn-tonal:hover:not(:disabled) { background: var(--g200); }
+
+.btn-outlined {
+  background: transparent;
+  color: var(--primary);
+  border: 1.5px solid var(--border2);
+}
+.btn-outlined:hover:not(:disabled) {
+  background: var(--primary-hover);
+  border-color: var(--primary);
+}
+
+.btn-text {
+  background: transparent;
+  color: var(--primary);
+  padding: 9px 14px;
+}
+.btn-text:hover { background: var(--primary-hover); }
+
+.btn-danger {
+  background: transparent;
+  color: var(--red);
+  border: 1.5px solid #f5c6c3;
+}
+.btn-danger:hover:not(:disabled) { background: var(--red-bg); }
+
+.btn-full { width: 100%; padding: 11px 20px; font-size: 14px; border-radius: var(--r-md); }
+.brow { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+/* ── STATUS ── */
+.st {
+  display: none; align-items: center; gap: 9px;
+  padding: 10px 16px;
+  border-radius: var(--r-sm);
+  font-size: 13px; margin-top: 10px;
+}
+.st.show { display: flex; }
+.st.loading { background: var(--amber-bg); color: #7a4f00; border: 1px solid #fad99c; }
+.st.ok { background: var(--primary-light); color: var(--g700); border: 1px solid var(--g200); }
+.st.err { background: var(--red-bg); color: var(--red); border: 1px solid #f5c6c3; }
+
+.spin {
+  width: 14px; height: 14px;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin .7s linear infinite;
+  flex-shrink: 0;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── DIVIDER ── */
+.divider { height: 1px; background: var(--border); margin: 20px 0; }
+
+/* ── TABLE ── */
+.tbl-wrap { overflow-x: auto; border-radius: var(--r-md); border: 1px solid var(--border); }
+.tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
+.tbl th {
+  text-align: left; padding: 11px 16px;
+  font-family: 'Google Sans', sans-serif;
+  font-size: 11px; font-weight: 600;
+  color: var(--txt3); text-transform: uppercase;
+  letter-spacing: .5px;
+  background: var(--g50);
+  border-bottom: 1px solid var(--border);
+}
+.tbl td { padding: 12px 16px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+.tbl tr:last-child td { border-bottom: none; }
+.tbl tbody tr:hover td { background: var(--g50); }
+.td-name { font-family: 'Google Sans', sans-serif; font-size: 14px; font-weight: 500; color: var(--txt); }
+.td-sub { color: var(--txt3); font-size: 12px; }
+
+/* ── CHIP ── */
+.chip {
+  display: inline-flex; align-items: center;
+  padding: 2px 10px; border-radius: var(--r-full);
+  font-size: 11px; font-weight: 500;
+  background: var(--primary-light); color: var(--g700);
+  border: 1px solid var(--g200);
+}
+
+/* ── CONFIRM BOX ── */
+.confirm-card {
+  background: var(--g50);
+  border: 1.5px solid var(--g200);
+  border-radius: var(--r-lg);
+  padding: 20px 24px;
+  margin-top: 16px;
+}
+
+.confirm-card h4 {
+  font-family: 'Google Sans', sans-serif;
+  font-size: 15px; font-weight: 600;
+  color: var(--txt); margin-bottom: 6px;
+}
+
+.confirm-card p { font-size: 13px; color: var(--txt2); line-height: 1.7; margin-bottom: 14px; }
+
+.query-preview {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: var(--r-sm);
+  padding: 10px 14px;
+  font-size: 13px; font-weight: 500;
+  color: var(--primary);
+  margin-bottom: 16px;
+}
+
+/* ── EMPTY ── */
+.empty {
+  text-align: center;
+  padding: 56px 20px;
+  color: var(--txt4);
+}
+.empty .ei { font-size: 48px; display: block; margin-bottom: 14px; opacity: .7; }
+.empty h3 { font-family: 'Google Sans', sans-serif; font-size: 18px; color: var(--txt3); margin-bottom: 6px; }
+.empty p { font-size: 13px; color: var(--txt4); }
+
+/* ── SETTINGS ── */
+.setting-section { margin-bottom: 28px; }
+.section-title {
+  font-family: 'Google Sans', sans-serif;
+  font-size: 13px; font-weight: 600;
+  color: var(--txt3); text-transform: uppercase;
+  letter-spacing: .8px; margin-bottom: 12px;
+  display: flex; align-items: center; gap: 10px;
+}
+.section-title::after { content:''; flex:1; height:1px; background:var(--border); }
+
+pre.codeblock {
+  background: #f8faf8;
+  border: 1px solid var(--border2);
+  border-radius: var(--r-md);
+  padding: 16px 18px;
+  font-family: 'Google Sans Mono', 'Courier New', monospace;
+  font-size: 11.5px; color: #1e5c20;
+  overflow-x: auto; line-height: 1.7;
+  margin: 12px 0;
+  white-space: pre-wrap;
+}
+
+.step-item {
+  display: flex; gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px; color: var(--txt2);
+  align-items: flex-start;
+  line-height: 1.6;
+}
+.step-item:last-child { border-bottom: none; }
+
+.step-num {
+  width: 24px; height: 24px;
+  background: var(--primary-light);
+  border: 1.5px solid var(--g300);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Google Sans', sans-serif;
+  font-size: 11px; font-weight: 600;
+  color: var(--g700);
+  flex-shrink: 0; margin-top: 1px;
+}
+
+.hint {
+  font-size: 11px; color: var(--txt4);
+  margin-top: 4px; line-height: 1.6;
+}
+
+a { color: var(--primary); }
+a:hover { color: var(--primary-dark); }
+
+/* ── TOOLBAR ── */
+.toolbar {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 20px;
+}
+
+.toolbar-title {
+  font-family: 'Google Sans', sans-serif;
+  font-size: 18px; font-weight: 600;
+  color: var(--txt); flex: 1;
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="logo-area">
+    <div class="logo-icon">📇</div>
+    <div class="logo-name">名片<span>管家</span></div>
+  </div>
+  <div class="topbar-spacer"></div>
+  <div class="api-pill off" id="apiBadge">
+    <div class="dot"></div>
+    <span id="apiBadgeText">AI 辨識未設定</span>
+  </div>
+</div>
+
+<!-- NAV -->
+<div class="nav">
+  <button class="nav-btn on" data-tab="guide">📖 使用說明</button>
+  <button class="nav-btn" data-tab="scan">🔍 掃描 / 輸入</button>
+  <button class="nav-btn" data-tab="linkedin">🔗 LinkedIn</button>
+  <button class="nav-btn" data-tab="records">📋 名片庫 <span class="nav-badge" id="recBadge">0</span></button>
+  <button class="nav-btn" data-tab="settings">⚙️ 設定</button>
+</div>
+
+</div>
+
+<!-- ════════════════ GUIDE PANEL ════════════════ -->
+<div class="page">
+<div class="panel on" id="panel-guide">
+  <div style="max-width:720px;margin:0 auto">
+
+    <!-- Welcome -->
+    <div style="background:var(--primary);border-radius:20px;padding:36px 32px;margin-bottom:24px;color:#fff;position:relative;overflow:hidden">
+      <div style="position:absolute;right:-20px;top:-20px;font-size:120px;opacity:.1">📇</div>
+      <div style="font-size:28px;font-weight:700;margin-bottom:8px">歡迎使用名片管家 👋</div>
+      <div style="font-size:16px;opacity:.9;line-height:1.7">這個工具幫助您把名片資料整理好，<br>存到電腦、匯入手機聯絡人，還能搜尋 LinkedIn。</div>
+    </div>
+
+    <!-- What can it do -->
+    <div style="background:#fff;border:1px solid var(--border);border-radius:16px;padding:28px;margin-bottom:20px">
+      <div style="font-size:20px;font-weight:700;color:var(--txt);margin-bottom:20px">📌 這個工具可以做什麼？</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+        <div style="background:var(--primary-light);border-radius:12px;padding:18px;display:flex;gap:14px;align-items:flex-start">
+          <span style="font-size:28px">✍️</span>
+          <div><div style="font-weight:700;font-size:15px;margin-bottom:4px">輸入名片資料</div><div style="font-size:13px;color:var(--txt2);line-height:1.6">把名片上的姓名、電話、Email 等資訊填入表格</div></div>
+        </div>
+        <div style="background:var(--primary-light);border-radius:12px;padding:18px;display:flex;gap:14px;align-items:flex-start">
+          <span style="font-size:28px">💾</span>
+          <div><div style="font-weight:700;font-size:15px;margin-bottom:4px">儲存名片庫</div><div style="font-size:13px;color:var(--txt2);line-height:1.6">所有名片集中保存，隨時查閱</div></div>
+        </div>
+        <div style="background:var(--primary-light);border-radius:12px;padding:18px;display:flex;gap:14px;align-items:flex-start">
+          <span style="font-size:28px">📱</span>
+          <div><div style="font-weight:700;font-size:15px;margin-bottom:4px">存入手機聯絡人</div><div style="font-size:13px;color:var(--txt2);line-height:1.6">匯出後可加入 Google 聯絡人，手機也看得到</div></div>
+        </div>
+        <div style="background:var(--primary-light);border-radius:12px;padding:18px;display:flex;gap:14px;align-items:flex-start">
+          <span style="font-size:28px">🔗</span>
+          <div><div style="font-weight:700;font-size:15px;margin-bottom:4px">搜尋 LinkedIn</div><div style="font-size:13px;color:var(--txt2);line-height:1.6">用名字和公司搜尋對方的 LinkedIn，申請加好友</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step by step -->
+    <div style="background:#fff;border:1px solid var(--border);border-radius:16px;padding:28px;margin-bottom:20px">
+      <div style="font-size:20px;font-weight:700;color:var(--txt);margin-bottom:24px">🪜 完整使用步驟</div>
+
+      <!-- Step 1 -->
+      <div style="display:flex;gap:16px;margin-bottom:28px;align-items:flex-start">
+        <div style="width:44px;height:44px;background:var(--primary);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;flex-shrink:0">1</div>
+        <div style="flex:1">
+          <div style="font-size:17px;font-weight:700;color:var(--txt);margin-bottom:6px">點擊上方「🔍 掃描 / 輸入」</div>
+          <div style="font-size:14px;color:var(--txt2);line-height:1.8">進入名片輸入頁面。畫面分成左右兩欄：<br>・左邊：可上傳名片照片<br>・右邊：填寫名片資料的表格</div>
+          <div style="background:#fff8e1;border:1px solid #ffe082;border-radius:8px;padding:12px 14px;margin-top:10px;font-size:13px;color:#7a5c00">
+            💡 <strong>小提示：</strong>不上傳照片也沒關係，直接在右邊表格手動填寫也可以！
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div style="display:flex;gap:16px;margin-bottom:28px;align-items:flex-start">
+        <div style="width:44px;height:44px;background:var(--primary);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;flex-shrink:0">2</div>
+        <div style="flex:1">
+          <div style="font-size:17px;font-weight:700;color:var(--txt);margin-bottom:6px">填寫名片上的資料</div>
+          <div style="font-size:14px;color:var(--txt2);line-height:1.8">在右邊的表格逐一填入：</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">
+            <div style="background:var(--surface2);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--txt2)">👤 <strong>姓名</strong>：對方的名字</div>
+            <div style="background:var(--surface2);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--txt2)">💼 <strong>職稱</strong>：例如「業務經理」</div>
+            <div style="background:var(--surface2);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--txt2)">🏢 <strong>公司</strong>：公司名稱</div>
+            <div style="background:var(--surface2);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--txt2)">📞 <strong>電話</strong>：辦公室電話</div>
+            <div style="background:var(--surface2);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--txt2)">📱 <strong>手機</strong>：行動電話</div>
+            <div style="background:var(--surface2);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--txt2)">✉️ <strong>Email</strong>：電子郵件</div>
+          </div>
+          <div style="background:#fff8e1;border:1px solid #ffe082;border-radius:8px;padding:12px 14px;margin-top:10px;font-size:13px;color:#7a5c00">
+            💡 <strong>小提示：</strong>不是每個欄位都要填，填寫你需要的就好，其他可以空白。
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div style="display:flex;gap:16px;margin-bottom:28px;align-items:flex-start">
+        <div style="width:44px;height:44px;background:var(--primary);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;flex-shrink:0">3</div>
+        <div style="flex:1">
+          <div style="font-size:17px;font-weight:700;color:var(--txt);margin-bottom:6px">點擊「💾 儲存名片庫」</div>
+          <div style="font-size:14px;color:var(--txt2);line-height:1.8">資料會儲存在這台電腦的瀏覽器裡，下次打開還在。<br>所有儲存的名片可以在「📋 名片庫」頁面查看。</div>
+          <div style="background:#e8f5e9;border:1px solid #a5d6a7;border-radius:8px;padding:12px 14px;margin-top:10px;font-size:13px;color:#1b5e20">
+            ✅ 出現綠色訊息「已儲存至名片庫」就代表成功了！
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 4 -->
+      <div style="display:flex;gap:16px;margin-bottom:28px;align-items:flex-start">
+        <div style="width:44px;height:44px;background:var(--primary);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;flex-shrink:0">4</div>
+        <div style="flex:1">
+          <div style="font-size:17px;font-weight:700;color:var(--txt);margin-bottom:6px">點擊「📥 匯出聯絡人」存入手機</div>
+          <div style="font-size:14px;color:var(--txt2);line-height:1.8">會自動下載一個 .vcf 檔案，接著：</div>
+          <div style="margin-top:12px;display:flex;flex-direction:column;gap:8px">
+            <div style="display:flex;gap:10px;align-items:center;background:var(--surface2);border-radius:8px;padding:10px 14px;font-size:13px;color:var(--txt2)">
+              <span style="background:var(--primary);color:#fff;border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0">①</span>
+              開啟瀏覽器，前往 <strong style="color:var(--primary)">contacts.google.com</strong>
+            </div>
+            <div style="display:flex;gap:10px;align-items:center;background:var(--surface2);border-radius:8px;padding:10px 14px;font-size:13px;color:var(--txt2)">
+              <span style="background:var(--primary);color:#fff;border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0">②</span>
+              點左側選單的「<strong>匯入</strong>」
+            </div>
+            <div style="display:flex;gap:10px;align-items:center;background:var(--surface2);border-radius:8px;padding:10px 14px;font-size:13px;color:var(--txt2)">
+              <span style="background:var(--primary);color:#fff;border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0">③</span>
+              選擇剛才下載的 .vcf 檔案，點「<strong>匯入</strong>」
+            </div>
+            <div style="display:flex;gap:10px;align-items:center;background:var(--surface2);border-radius:8px;padding:10px 14px;font-size:13px;color:var(--txt2)">
+              <span style="background:var(--primary);color:#fff;border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0">④</span>
+              手機打開聯絡人 app 就能看到這位聯絡人了！
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 5 -->
+      <div style="display:flex;gap:16px;align-items:flex-start">
+        <div style="width:44px;height:44px;background:var(--primary);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;flex-shrink:0">5</div>
+        <div style="flex:1">
+          <div style="font-size:17px;font-weight:700;color:var(--txt);margin-bottom:6px">（選用）搜尋 LinkedIn 加好友</div>
+          <div style="font-size:14px;color:var(--txt2);line-height:1.8">點上方「🔗 LinkedIn」頁面：</div>
+          <div style="margin-top:12px;display:flex;flex-direction:column;gap:8px">
+            <div style="display:flex;gap:10px;align-items:center;background:var(--surface2);border-radius:8px;padding:10px 14px;font-size:13px;color:var(--txt2)">
+              <span style="background:var(--primary);color:#fff;border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0">①</span>
+              從下拉選單選擇已儲存的聯絡人，或自行輸入姓名
+            </div>
+            <div style="display:flex;gap:10px;align-items:center;background:var(--surface2);border-radius:8px;padding:10px 14px;font-size:13px;color:var(--txt2)">
+              <span style="background:var(--primary);color:#fff;border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0">②</span>
+              確認搜尋關鍵字後點「確認，開啟 LinkedIn」
+            </div>
+            <div style="display:flex;gap:10px;align-items:center;background:var(--surface2);border-radius:8px;padding:10px 14px;font-size:13px;color:var(--txt2)">
+              <span style="background:var(--primary);color:#fff;border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0">③</span>
+              新分頁會開啟 LinkedIn 搜尋結果，找到對方後點「Connect」
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAQ -->
+    <div style="background:#fff;border:1px solid var(--border);border-radius:16px;padding:28px;margin-bottom:20px">
+      <div style="font-size:20px;font-weight:700;color:var(--txt);margin-bottom:20px">❓ 常見問題</div>
+
+      <div style="margin-bottom:18px;padding-bottom:18px;border-bottom:1px solid var(--border)">
+        <div style="font-size:15px;font-weight:600;color:var(--txt);margin-bottom:6px">Q：關掉瀏覽器後資料還在嗎？</div>
+        <div style="font-size:14px;color:var(--txt2);line-height:1.7">✅ 在！資料存在這台電腦的瀏覽器裡，只要不清除瀏覽器資料就不會消失。<br>但換另一台電腦就看不到，建議定期用「匯出 CSV」功能備份。</div>
+      </div>
+
+      <div style="margin-bottom:18px;padding-bottom:18px;border-bottom:1px solid var(--border)">
+        <div style="font-size:15px;font-weight:600;color:var(--txt);margin-bottom:6px">Q：.vcf 檔案是什麼？</div>
+        <div style="font-size:14px;color:var(--txt2);line-height:1.7">📱 .vcf 是「電子名片」格式，手機和電腦的聯絡人 app 都可以直接讀取。匯入 Google 聯絡人後，手機也會同步顯示。</div>
+      </div>
+
+      <div style="margin-bottom:18px;padding-bottom:18px;border-bottom:1px solid var(--border)">
+        <div style="font-size:15px;font-weight:600;color:var(--txt);margin-bottom:6px">Q：CSV 是什麼？什麼時候用？</div>
+        <div style="font-size:14px;color:var(--txt2);line-height:1.7">📊 CSV 是可以用 Excel 或 Google 試算表打開的表格檔案。建議每隔一段時間「匯出 CSV」備份所有名片資料，以防資料遺失。</div>
+      </div>
+
+      <div>
+        <div style="font-size:15px;font-weight:600;color:var(--txt);margin-bottom:6px">Q：什麼是 LinkedIn？</div>
+        <div style="font-size:14px;color:var(--txt2);line-height:1.7">💼 LinkedIn 是職場社交網站，類似 Facebook 但主要用於工作交流。可以在上面找到對方的公司職位、工作經歷，並申請加為人脈。</div>
+      </div>
+    </div>
+
+    <!-- Start button -->
+    <div style="text-align:center;padding:8px 0 32px">
+      <button onclick="switchTab('scan')" style="background:var(--primary);color:#fff;border:none;border-radius:50px;padding:16px 48px;font-size:17px;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(61,145,64,.4);font-family:inherit">
+        ✅ 了解了，開始使用 →
+      </button>
+    </div>
+
+  </div>
+</div>
+</div>
+
+<!-- ════════════════ SCAN PANEL ════════════════ -->
+<div class="page">
+<div class="panel" id="panel-scan">
+  <div class="two-col">
+
+    <!-- Left: Upload -->
+    <div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon">📷</div>
+          <div>
+            <div class="card-title">上傳名片圖片</div>
+            <div class="card-sub">支援 JPG、PNG、HEIC、WEBP</div>
+          </div>
+        </div>
+
+        <div class="upzone" id="upzone">
+          <span class="upzone-icon">📇</span>
+          <div class="upzone-title">拖曳或點擊上傳</div>
+          <div class="upzone-sub"><b>選擇圖片</b>，AI 將自動辨識所有欄位</div>
+          <input type="file" id="fileInput" accept="image/*" style="display:none">
+        </div>
+
+        <div class="prevwrap" id="prevwrap" style="display:none; margin-top:14px;">
+          <img id="prevImg" alt="名片預覽">
+          <button class="prevclear" id="clearImg" title="移除圖片">✕</button>
+        </div>
+
+        <div style="margin-top:16px">
+          <button class="btn btn-primary btn-full" id="scanBtn" disabled>
+            <span class="spin" id="scanSpin" style="display:none"></span>
+            <span id="scanBtnTxt">🔍 AI 辨識名片</span>
+          </button>
+          <p class="hint" id="scanHint" style="text-align:center;margin-top:8px">
+            請先至「設定」輸入 API Key 啟用 AI 辨識
+          </p>
+        </div>
+        <div class="st" id="scanSt"></div>
+      </div>
+    </div>
+
+    <!-- Right: Form -->
+    <div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon">✏️</div>
+          <div>
+            <div class="card-title">名片資訊</div>
+            <div class="card-sub">確認或手動填寫後儲存</div>
+          </div>
+        </div>
+
+        <div class="fgrid">
+          <div class="fg"><div class="fl">姓名</div><input class="fi" id="f_name" placeholder="王小明"></div>
+          <div class="fg"><div class="fl">職稱</div><input class="fi" id="f_title" placeholder="業務總監"></div>
+          <div class="fg s2"><div class="fl">公司</div><input class="fi" id="f_company" placeholder="ABC 科技股份有限公司"></div>
+          <div class="fg"><div class="fl">電話</div><input class="fi" id="f_phone" placeholder="+886-2-1234-5678"></div>
+          <div class="fg"><div class="fl">手機</div><input class="fi" id="f_mobile" placeholder="+886-912-345-678"></div>
+          <div class="fg s2"><div class="fl">Email</div><input class="fi" id="f_email" placeholder="name@company.com"></div>
+          <div class="fg s2"><div class="fl">網站</div><input class="fi" id="f_website" placeholder="https://www.company.com"></div>
+          <div class="fg s2"><div class="fl">地址</div><input class="fi" id="f_address" placeholder="台北市信義區信義路..."></div>
+          <div class="fg s2"><div class="fl">備註</div><input class="fi" id="f_notes" placeholder="LINE ID / 認識於..."></div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="brow">
+          <button class="btn btn-primary" id="saveBtn">💾 儲存名片庫</button>
+          <button class="btn btn-tonal" id="sheetBtn">📊 寫入試算表</button>
+          <button class="btn btn-outlined" id="vcfBtn">📥 匯出聯絡人</button>
+        </div>
+        <div class="st" id="actSt"></div>
+
+        <div style="margin-top:16px">
+          <div class="fl" style="margin-bottom:5px">Google Apps Script URL</div>
+          <input class="fi" id="scriptUrl" placeholder="https://script.google.com/macros/s/...">
+          <div class="hint">不知道如何設定？請見「設定」頁面的說明</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ════════════════ LINKEDIN PANEL ════════════════ -->
+<div class="panel" id="panel-linkedin">
+  <div class="card" style="max-width:600px">
+    <div class="card-header">
+      <div class="card-icon">🔗</div>
+      <div>
+        <div class="card-title">LinkedIn 人脈搜尋</div>
+        <div class="card-sub">確認後在新分頁開啟搜尋，手動點擊 Connect</div>
+      </div>
+    </div>
+
+    <div class="fgrid" style="max-width:480px;margin-bottom:18px">
+      <div class="fg s2">
+        <div class="fl">從名片庫快速填入</div>
+        <select class="fi" id="liSelect">
+          <option value="">— 選擇聯絡人 —</option>
+        </select>
+      </div>
+      <div class="fg s2">
+        <div class="fl">搜尋關鍵字</div>
+        <input class="fi" id="liQuery" placeholder="姓名 公司名稱">
+      </div>
+    </div>
+
+    <button class="btn btn-primary" id="liSearchBtn">🔍 搜尋 LinkedIn</button>
+    <div class="st" id="liSt"></div>
+
+    <div class="confirm-card" id="liConfirm" style="display:none">
+      <h4>🔍 確認搜尋內容</h4>
+      <p>確認後將在新分頁開啟 LinkedIn 搜尋結果，請找到正確的人後點擊「Connect」申請連結。</p>
+      <div class="query-preview" id="liQueryShow"></div>
+      <div class="brow">
+        <button class="btn btn-text" id="liCancelBtn">取消</button>
+        <button class="btn btn-primary" id="liOpenBtn">確認，開啟 LinkedIn →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ RECORDS PANEL ════════════════ -->
+<div class="panel" id="panel-records">
+  <div class="card">
+    <div class="toolbar">
+      <div class="toolbar-title">名片庫</div>
+      <span class="chip" id="recCountChip">0 筆</span>
+      <button class="btn btn-outlined" id="exportCsvBtn">↓ 匯出 CSV</button>
+      <button class="btn btn-danger" id="clearAllBtn">清除全部</button>
+    </div>
+    <div id="recTable">
+      <div class="empty">
+        <span class="ei">🗂️</span>
+        <h3>名片庫是空的</h3>
+        <p>掃描或手動輸入後點「儲存名片庫」</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SETTINGS PANEL ════════════════ -->
+<div class="panel" id="panel-settings">
+  <div class="two-col">
+    <div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon">🔑</div>
+          <div>
+            <div class="card-title">AI 辨識設定</div>
+            <div class="card-sub">Anthropic API Key（選填）</div>
+          </div>
+        </div>
+
+        <p style="font-size:13px;color:var(--txt2);line-height:1.7;margin-bottom:16px">
+          設定後可在網頁直接上傳名片圖片讓 AI 自動辨識。<br>
+          沒有 Key 仍可手動輸入，其他功能完全正常。<br><br>
+          <a href="https://console.anthropic.com" target="_blank">免費申請 →</a>　新帳號有 <b style="color:var(--primary)">$5 免費額度</b>，約可辨識 500～1000 張名片。
+        </p>
+
+        <div class="fg" style="margin-bottom:14px">
+          <div class="fl">Anthropic API Key</div>
+          <input type="password" class="fi" id="apiKeyInput" placeholder="sk-ant-...">
+          <div class="hint">Key 僅儲存在本機瀏覽器，不會上傳至任何伺服器</div>
+        </div>
+
+        <div class="brow">
+          <button class="btn btn-primary" id="saveKeyBtn">儲存 Key</button>
+          <button class="btn btn-danger" id="clearKeyBtn">清除</button>
+        </div>
+        <div class="st" id="keySt"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon">📥</div>
+          <div>
+            <div class="card-title">匯入 Google 聯絡人</div>
+          </div>
+        </div>
+        <div class="step-item"><span class="step-num">1</span>在「掃描 / 輸入」頁面點「📥 匯出聯絡人」下載 .vcf 檔</div>
+        <div class="step-item"><span class="step-num">2</span>開啟 <a href="https://contacts.google.com" target="_blank">contacts.google.com</a></div>
+        <div class="step-item"><span class="step-num">3</span>左側選單點「匯入」→ 選擇 .vcf 檔案 → 匯入</div>
+      </div>
+    </div>
+
+    <div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon">📊</div>
+          <div>
+            <div class="card-title">接入 Google 試算表</div>
+            <div class="card-sub">設定後點「寫入試算表」自動新增一列</div>
+          </div>
+        </div>
+
+        <div class="step-item"><span class="step-num">1</span>開啟 Google 試算表 → 上方選單「擴充功能 → Apps Script」</div>
+        <div class="step-item"><span class="step-num">2</span>刪除預設程式碼，貼上下方程式碼</div>
+        <div class="step-item"><span class="step-num">3</span>點「部署 → 新增部署作業 → 網頁應用程式」</div>
+        <div class="step-item"><span class="step-num">4</span>執行身分：我自己；存取權限：所有人 → 部署</div>
+        <div class="step-item"><span class="step-num">5</span>複製 Web App 網址，貼到「掃描 / 輸入」頁面的 URL 欄位</div>
+
+        <pre class="codeblock" id="scriptCode">function doPost(e) {
+  try {
+    var sheet = SpreadsheetApp.getActiveSpreadsheet()
+                  .getActiveSheet();
+    var data = JSON.parse(e.postData.contents);
+    if (sheet.getLastRow() === 0) {
+      sheet.appendRow([
+        '姓名','職稱','公司','電話','手機',
+        'Email','網站','地址','備註','建立時間'
+      ]);
+    }
+    sheet.appendRow([
+      data.name||'',   data.title||'',
+      data.company||'',data.phone||'',
+      data.mobile||'', data.email||'',
+      data.website||'',data.address||'',
+      data.notes||'',
+      new Date().toLocaleString('zh-TW')
+    ]);
+    return ContentService
+      .createTextOutput(JSON.stringify({success:true}))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch(err) {
+    return ContentService
+      .createTextOutput(JSON.stringify({success:false,error:err.toString()}))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}</pre>
+        <button class="btn btn-outlined" id="copyScriptBtn">📋 複製程式碼</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</div><!-- end .page -->
+
+<script>
+// ════════════════════════════════════════
+// STATE
+// ════════════════════════════════════════
+let records = [];
+try { records = JSON.parse(localStorage.getItem('bcm_v4') || '[]'); } catch {}
+let imgData = null, imgMime = 'image/jpeg';
+let liUrl = '';
+
+// ════════════════════════════════════════
+// NAV
+// ════════════════════════════════════════
+function switchTab(id) {
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('on'));
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('on'));
+  const btn = document.querySelector('[data-tab="' + id + '"]');
+  if (btn) btn.classList.add('on');
+  const panel = document.getElementById('panel-' + id);
+  if (panel) panel.classList.add('on');
+  if (id === 'linkedin') fillLiSelect();
+}
+
+document.querySelectorAll('.nav-btn').forEach(btn => {
+  btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+});
+
+// ════════════════════════════════════════
+// API KEY
+// ════════════════════════════════════════
+function getKey() { return localStorage.getItem('bcm_key') || ''; }
+
+function updateKeyUI() {
+  const key = getKey();
+  const badge = document.getElementById('apiBadge');
+  const badgeTxt = document.getElementById('apiBadgeText');
+  const hint = document.getElementById('scanHint');
+  if (key) {
+    badge.className = 'api-pill on';
+    badgeTxt.textContent = 'AI 辨識已啟用';
+    hint.style.display = 'none';
+    if (imgData) document.getElementById('scanBtn').disabled = false;
+  } else {
+    badge.className = 'api-pill off';
+    badgeTxt.textContent = 'AI 辨識未設定';
+    hint.style.display = 'block';
+    document.getElementById('scanBtn').disabled = true;
+  }
+  document.getElementById('apiKeyInput').value = key ? '••••••••••••••••' : '';
+}
+
+document.getElementById('saveKeyBtn').addEventListener('click', () => {
+  const raw = document.getElementById('apiKeyInput').value.trim();
+  if (!raw || raw.startsWith('•')) return showSt('keySt', 'err', '請輸入有效的 API Key');
+  localStorage.setItem('bcm_key', raw);
+  updateKeyUI();
+  showSt('keySt', 'ok', '✓ API Key 已儲存，AI 辨識功能已啟用');
+});
+
+document.getElementById('clearKeyBtn').addEventListener('click', () => {
+  localStorage.removeItem('bcm_key');
+  document.getElementById('apiKeyInput').value = '';
+  updateKeyUI();
+  showSt('keySt', 'ok', '✓ API Key 已清除');
+});
+
+// ════════════════════════════════════════
+// UPLOAD
+// ════════════════════════════════════════
+const upzone = document.getElementById('upzone');
+const fileInput = document.getElementById('fileInput');
+
+upzone.addEventListener('click', () => fileInput.click());
+upzone.addEventListener('dragover', e => { e.preventDefault(); upzone.classList.add('drag'); });
+upzone.addEventListener('dragleave', () => upzone.classList.remove('drag'));
+upzone.addEventListener('drop', e => { e.preventDefault(); upzone.classList.remove('drag'); loadFile(e.dataTransfer.files[0]); });
+fileInput.addEventListener('change', e => loadFile(e.target.files[0]));
+
+document.getElementById('clearImg').addEventListener('click', () => {
+  imgData = null; fileInput.value = '';
+  document.getElementById('prevwrap').style.display = 'none';
+  upzone.style.display = 'block';
+  document.getElementById('scanBtn').disabled = true;
+  showSt('scanSt', '', '');
+});
+
+function loadFile(file) {
+  if (!file) return;
+  imgMime = file.type || 'image/jpeg';
+  const r = new FileReader();
+  r.onload = e => {
+    imgData = e.target.result;
+    document.getElementById('prevImg').src = imgData;
+    document.getElementById('prevwrap').style.display = 'block';
+    upzone.style.display = 'none';
+    if (getKey()) document.getElementById('scanBtn').disabled = false;
+    showSt('scanSt', 'ok', '✓ 圖片已載入，點擊「AI 辨識名片」');
+  };
+  r.readAsDataURL(file);
+}
+
+// ════════════════════════════════════════
+// SCAN
+// ════════════════════════════════════════
+document.getElementById('scanBtn').addEventListener('click', async () => {
+  const key = getKey();
+  if (!key) return showSt('scanSt', 'err', '請先在「設定」頁面輸入 API Key');
+  if (!imgData) return showSt('scanSt', 'err', '請先上傳名片圖片');
+  setBtnLoad(true);
+  showSt('scanSt', 'loading', 'Claude 正在辨識名片...');
+  try {
+    const b64 = imgData.split(',')[1];
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-api-key': key,
+        'anthropic-version': '2023-06-01',
+        'anthropic-dangerous-direct-browser-access': 'true'
+      },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        messages: [{ role: 'user', content: [
+          { type: 'image', source: { type: 'base64', media_type: imgMime, data: b64 } },
+          { type: 'text', text: '辨識這張名片，以純 JSON 回傳（欄位不存在回傳空字串）：\n{"name":"姓名","title":"職稱","company":"公司","phone":"辦公室電話","mobile":"手機","email":"Email","website":"網站","address":"地址","notes":"其他如LINE WeChat等"}\n只回傳JSON。' }
+        ]}]
+      })
+    });
+    const data = await res.json();
+    if (data.error) throw new Error(data.error.message);
+    const m = data.content[0].text.match(/\{[\s\S]*\}/);
+    if (!m) throw new Error('無法解析辨識結果');
+    setFields(JSON.parse(m[0]));
+    showSt('scanSt', 'ok', '✓ 辨識完成！請確認欄位後儲存。');
+  } catch(err) {
+    showSt('scanSt', 'err', '辨識失敗：' + err.message);
+  }
+  setBtnLoad(false);
+});
+
+function setBtnLoad(on) {
+  document.getElementById('scanBtn').disabled = on;
+  document.getElementById('scanSpin').style.display = on ? 'inline-block' : 'none';
+  document.getElementById('scanBtnTxt').textContent = on ? '辨識中...' : '🔍 AI 辨識名片';
+}
+
+// ════════════════════════════════════════
+// FIELDS
+// ════════════════════════════════════════
+const FIDS = ['name','title','company','phone','mobile','email','website','address','notes'];
+function getFields() { const o={}; FIDS.forEach(k => o[k]=document.getElementById('f_'+k).value.trim()); return o; }
+function setFields(d) { FIDS.forEach(k => document.getElementById('f_'+k).value = d[k]||''); }
+
+// ════════════════════════════════════════
+// SAVE / SHEET / VCF
+// ════════════════════════════════════════
+document.getElementById('saveBtn').addEventListener('click', () => {
+  const c = getFields();
+  if (!c.name) return showSt('actSt', 'err', '姓名為必填');
+  records.unshift({ ...c, id: Date.now(), at: new Date().toLocaleString('zh-TW') });
+  save(); showSt('actSt', 'ok', '✓ 已儲存至名片庫');
+});
+
+document.getElementById('sheetBtn').addEventListener('click', async () => {
+  const c = getFields();
+  if (!c.name) return showSt('actSt', 'err', '姓名為必填');
+  const url = document.getElementById('scriptUrl').value.trim();
+  if (!url) return showSt('actSt', 'err', '請先填入 Apps Script URL（見「設定」頁面）');
+  showSt('actSt', 'loading', '正在寫入 Google 試算表...');
+  try {
+    await fetch(url, { method:'POST', mode:'no-cors', headers:{'Content-Type':'application/json'}, body: JSON.stringify(c) });
+    showSt('actSt', 'ok', '✓ 已送出至 Google 試算表！');
+  } catch { showSt('actSt', 'err', '連線失敗，請確認 Apps Script URL'); }
+});
+
+document.getElementById('vcfBtn').addEventListener('click', () => {
+  const c = getFields();
+  if (!c.name) return showSt('actSt', 'err', '姓名為必填');
+  const parts = c.name.trim().split(/\s+/);
+  let vcf = `BEGIN:VCARD\r\nVERSION:3.0\r\nFN:${c.name}\r\nN:${parts[0]};${parts.slice(1).join(' ')};;;\r\n`;
+  if (c.company) vcf += `ORG:${c.company}\r\n`;
+  if (c.title)   vcf += `TITLE:${c.title}\r\n`;
+  if (c.email)   vcf += `EMAIL;TYPE=WORK:${c.email}\r\n`;
+  if (c.phone)   vcf += `TEL;TYPE=WORK:${c.phone}\r\n`;
+  if (c.mobile)  vcf += `TEL;TYPE=CELL:${c.mobile}\r\n`;
+  if (c.website) vcf += `URL:${c.website}\r\n`;
+  if (c.address) vcf += `ADR;TYPE=WORK:;;${c.address};;;;\r\n`;
+  if (c.notes)   vcf += `NOTE:${c.notes}\r\n`;
+  vcf += 'END:VCARD';
+  dl(c.name + '.vcf', vcf, 'text/vcard');
+  showSt('actSt', 'ok', '✓ VCF 已下載，可直接匯入 Google 聯絡人');
+});
+
+// ════════════════════════════════════════
+// LINKEDIN
+// ════════════════════════════════════════
+function fillLiSelect() {
+  const sel = document.getElementById('liSelect');
+  const prev = sel.value;
+  sel.innerHTML = '<option value="">— 選擇聯絡人 —</option>';
+  records.forEach((r, i) => {
+    const o = document.createElement('option');
+    o.value = i;
+    o.textContent = r.name + (r.company ? ' · ' + r.company : '');
+    sel.appendChild(o);
+  });
+  sel.value = prev;
+}
+
+document.getElementById('liSelect').addEventListener('change', e => {
+  if (!e.target.value) return;
+  const r = records[parseInt(e.target.value)];
+  document.getElementById('liQuery').value = [r.name, r.company].filter(Boolean).join(' ');
+});
+
+document.getElementById('liSearchBtn').addEventListener('click', () => {
+  const q = document.getElementById('liQuery').value.trim();
+  if (!q) return showSt('liSt', 'err', '請輸入搜尋關鍵字');
+  liUrl = 'https://www.linkedin.com/search/results/people/?keywords=' + encodeURIComponent(q);
+  document.getElementById('liQueryShow').textContent = q;
+  document.getElementById('liConfirm').style.display = 'block';
+  showSt('liSt', '', '');
+});
+
+document.getElementById('liCancelBtn').addEventListener('click', () => {
+  document.getElementById('liConfirm').style.display = 'none';
+});
+
+document.getElementById('liOpenBtn').addEventListener('click', () => {
+  window.open(liUrl, '_blank');
+  document.getElementById('liConfirm').style.display = 'none';
+  showSt('liSt', 'ok', '✓ LinkedIn 已在新分頁開啟，找到正確的人後點 Connect');
+});
+
+// ════════════════════════════════════════
+// RECORDS
+// ════════════════════════════════════════
+function renderRecords() {
+  const n = records.length;
+  document.getElementById('recBadge').textContent = n;
+  document.getElementById('recCountChip').textContent = n + ' 筆';
+  const el = document.getElementById('recTable');
+  if (!n) {
+    el.innerHTML = '<div class="empty"><span class="ei">🗂️</span><h3>名片庫是空的</h3><p>掃描或手動輸入後點「儲存名片庫」</p></div>';
+    return;
+  }
+  el.innerHTML = '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>姓名</th><th>職稱</th><th>公司</th><th>電話 / 手機</th><th>Email</th><th>地址</th><th>操作</th></tr></thead><tbody>' +
+    records.map((r,i) => `<tr>
+      <td class="td-name">${r.name||'—'}</td>
+      <td class="td-sub">${r.title||'—'}</td>
+      <td>${r.company||'—'}</td>
+      <td class="td-sub">${[r.phone,r.mobile].filter(Boolean).join(' / ')||'—'}</td>
+      <td class="td-sub">${r.email||'—'}</td>
+      <td class="td-sub" style="max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${r.address||'—'}</td>
+      <td><div style="display:flex;gap:6px">
+        <button class="btn btn-text" onclick="loadRec(${i})" style="padding:5px 12px;font-size:12px;border-radius:6px">載入</button>
+        <button class="btn btn-danger" onclick="delRec(${i})" style="padding:5px 12px;font-size:12px;border-radius:6px">刪除</button>
+      </div></td>
+    </tr>`).join('') + '</tbody></table></div>';
+}
+
+window.loadRec = function(i) {
+  setFields(records[i]);
+  switchTab('scan');
+};
+window.delRec = function(i) { records.splice(i,1); save(); };
+
+document.getElementById('clearAllBtn').addEventListener('click', () => {
+  if (confirm('確定清除所有名片記錄？此動作無法復原。')) { records=[]; save(); }
+});
+
+document.getElementById('exportCsvBtn').addEventListener('click', () => {
+  if (!records.length) return;
+  const keys = ['name','title','company','phone','mobile','email','website','address','notes','at'];
+  const hdrs = ['姓名','職稱','公司','電話','手機','Email','網站','地址','備註','建立時間'];
+  const rows = records.map(r => keys.map(k => '"'+(r[k]||'').replace(/"/g,'""')+'"').join(','));
+  dl('名片庫.csv', '\uFEFF'+[hdrs.join(','),...rows].join('\n'), 'text/csv;charset=utf-8');
+});
+
+// ════════════════════════════════════════
+// SETTINGS
+// ════════════════════════════════════════
+document.getElementById('copyScriptBtn').addEventListener('click', () => {
+  navigator.clipboard.writeText(document.getElementById('scriptCode').textContent);
+  document.getElementById('copyScriptBtn').textContent = '✓ 已複製！';
+  setTimeout(() => document.getElementById('copyScriptBtn').textContent = '📋 複製程式碼', 2000);
+});
+
+// ════════════════════════════════════════
+// HELPERS
+// ════════════════════════════════════════
+function showSt(id, type, msg) {
+  const el = document.getElementById(id);
+  if (!type) { el.className = 'st'; return; }
+  el.className = 'st show ' + type;
+  el.innerHTML = (type==='loading' ? '<span class="spin"></span>' : '') + msg;
+}
+
+function save() {
+  try { localStorage.setItem('bcm_v4', JSON.stringify(records)); } catch {}
+  renderRecords();
+}
+
+function dl(name, content, type) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([content],{type}));
+  a.download = name; a.click();
+}
+
+// ════════════════════════════════════════
+// INIT
+// ════════════════════════════════════════
+updateKeyUI();
+renderRecords();
+</script>
+</body>
+</html>
