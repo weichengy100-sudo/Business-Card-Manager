@@ -816,32 +816,11 @@ document.getElementById('scanBtn').addEventListener('click', async () => {
     const rawText = visionData.responses?.[0]?.fullTextAnnotation?.text || '';
     if (!rawText) throw new Error('無法辨識文字，請確認圖片清晰度');
 
-    showSt('scanSt', 'loading', '🤖 AI 正在整理名片欄位...');
+    showSt('scanSt', 'loading', '🤖 正在整理名片欄位...');
 
-    // Step 2: 用 Anthropic API 解析結構化資料
-    const parseRes = await fetch('https://api.anthropic.com/v1/messages', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'anthropic-version': '2023-06-01',
-        'anthropic-dangerous-direct-browser-access': 'true'
-      },
-      body: JSON.stringify({
-        model: 'claude-haiku-4-5-20251001',
-        max_tokens: 1000,
-        messages: [{
-          role: 'user',
-          content: `以下是從名片辨識出的文字，請整理成 JSON 格式（欄位不存在回傳空字串）：\n\n${rawText}\n\n只回傳 JSON，不要其他文字，格式如下：\n{"name":"姓名","title":"職稱","company":"公司","phone":"辦公室電話","mobile":"手機","email":"Email","website":"網站","address":"地址","notes":"其他如LINE WeChat等"}`
-        }]
-      })
-    });
-
-    const parseData = await parseRes.json();
-    if (parseData.error) throw new Error('AI 解析錯誤：' + parseData.error.message);
-
-    const m = parseData.content[0].text.match(/\{[\s\S]*\}/);
-    if (!m) throw new Error('無法解析辨識結果');
-    setFields(JSON.parse(m[0]));
+    // Step 2: 用正規表達式解析（不需要第二組 API Key）
+    const parsed = parseCardText(rawText);
+    setFields(parsed);
     showSt('scanSt', 'ok', '✓ 辨識完成！請確認欄位後儲存。');
 
   } catch(err) {
@@ -850,6 +829,71 @@ document.getElementById('scanBtn').addEventListener('click', async () => {
 
   setBtnLoad(false);
 });
+
+// ════════════════════════════════════════
+// PARSE CARD TEXT (純規則，不需額外 API)
+// ════════════════════════════════════════
+function parseCardText(text) {
+  const lines = text.split('\n').map(l => l.trim()).filter(Boolean);
+  const result = { name:'', title:'', company:'', phone:'', mobile:'', email:'', website:'', address:'', notes:'' };
+
+  // Email
+  const emailM = text.match(/[\w.\-+]+@[\w.\-]+\.[a-z]{2,}/i);
+  if (emailM) result.email = emailM[0];
+
+  // 網站
+  const webM = text.match(/(?:https?:\/\/)?(?:www\.)?[\w\-]+\.[a-z]{2,}(?:\/\S*)?/gi);
+  if (webM) {
+    const site = webM.find(u => !u.includes('@') && (u.includes('www.') || u.includes('http')));
+    if (site) result.website = site.startsWith('http') ? site : 'https://' + site;
+  }
+
+  // 電話（含手機）
+  const telAll = [...text.matchAll(/(?:Tel|TEL|電話|Phone|Fax|FAX)?[\s:：]*(\+?[\d\s\-().ext]{7,})/gi)];
+  const phones = [];
+  for (const m of telAll) {
+    const num = m[1].trim().replace(/\s+/g,' ');
+    if (num.length >= 7 && !phones.includes(num)) phones.push(num);
+  }
+  // 手機：09 開頭或 +886 9
+  const mobile = phones.find(p => /^(\+?886[\s-]?)?09|^09/.test(p.replace(/[\s\-()]/,'')));
+  if (mobile) { result.mobile = mobile; }
+  const otherPhones = phones.filter(p => p !== mobile);
+  if (otherPhones.length) result.phone = otherPhones[0];
+
+  // 地址（含數字+路/街/道/區/市/縣/F/Floor）
+  const addrM = text.match(/[\d\w]*(?:市|縣|區|路|街|道|巷|弄|號|樓|F|Floor|Lane|Road|District|Rd\.?|Ave\.?|St\.?)[^\n,，]{5,}/i);
+  if (addrM) result.address = addrM[0].trim();
+
+  // 統編/其他資訊 → notes
+  const ubnM = text.match(/統一編號[：:\s]*(\d{8})/);
+  if (ubnM) result.notes = '統一編號：' + ubnM[1];
+
+  // 姓名、職稱、公司：從行逐一判斷
+  const skipPatterns = [result.email, result.website, result.phone, result.mobile, result.address].filter(Boolean);
+
+  const titleKeywords = /Manager|Director|Engineer|President|CEO|CTO|CFO|Sales|經理|總監|工程師|業務|主任|專員|顧問|副總|總裁|執行/i;
+  const companyKeywords = /Co\.|Ltd\.|Inc\.|Corp\.|股份|有限|科技|集團|公司|Technology|Enterprise|International/i;
+
+  for (const line of lines) {
+    if (skipPatterns.some(p => p && line.includes(p))) continue;
+    if (/^\d/.test(line)) continue; // 純數字開頭跳過
+    if (/統一編號|Fax|FAX|Tel:|TEL:/.test(line)) continue;
+
+    if (!result.company && companyKeywords.test(line)) {
+      result.company = line; continue;
+    }
+    if (!result.title && titleKeywords.test(line)) {
+      result.title = line; continue;
+    }
+    // 姓名：短字串、中文或英文姓名
+    if (!result.name && line.length <= 30 && /^[\u4e00-\u9fa5]{2,4}$|^[A-Z][a-z]+ [A-Z][a-z]+/.test(line)) {
+      result.name = line; continue;
+    }
+  }
+
+  return result;
+}
 
 function setBtnLoad(on) {
   document.getElementById('scanBtn').disabled = on;
