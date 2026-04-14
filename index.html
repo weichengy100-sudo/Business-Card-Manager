@@ -7,7 +7,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700&family=Google+Sans+Mono&display=swap" rel="stylesheet">
 <style>
 :root {
-  /* Meadow green palette */
   --g50:  #f1f8f1;
   --g100: #dff0de;
   --g200: #b8ddb6;
@@ -16,371 +15,191 @@
   --g500: #3d9140;
   --g600: #2d7a30;
   --g700: #1e6121;
-
   --bg: #f8faf8;
   --surface: #ffffff;
   --surface2: #f4f8f4;
   --border: #e0ece0;
   --border2: #c8dec8;
-
   --txt: #1a2e1a;
   --txt2: #3d5c3d;
   --txt3: #6a8a6a;
   --txt4: #9ab29a;
-
   --primary: #3d9140;
   --primary-dark: #2d7a30;
   --primary-light: #dff0de;
   --primary-hover: #f1f8f1;
-
   --red: #d93025;
   --red-bg: #fce8e6;
   --blue: #1a73e8;
   --blue-bg: #e8f0fe;
   --amber: #f29900;
   --amber-bg: #fef7e0;
-
   --shadow-sm: 0 1px 3px rgba(60,100,60,.12), 0 1px 2px rgba(60,100,60,.08);
   --shadow-md: 0 4px 12px rgba(60,100,60,.10), 0 2px 6px rgba(60,100,60,.07);
   --shadow-lg: 0 8px 28px rgba(60,100,60,.12), 0 4px 12px rgba(60,100,60,.08);
-
-  --r-sm: 8px;
-  --r-md: 12px;
-  --r-lg: 16px;
-  --r-xl: 24px;
-  --r-full: 9999px;
+  --r-sm: 8px; --r-md: 12px; --r-lg: 16px; --r-xl: 24px; --r-full: 9999px;
 }
-
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { height: 100%; background: var(--bg); color: var(--txt); font-family: 'Noto Sans TC', sans-serif; }
 
-/* ── TOPBAR ── */
 .topbar {
   position: sticky; top: 0; z-index: 100;
   background: var(--surface);
   border-bottom: 1px solid var(--border);
   display: flex; align-items: center; gap: 0;
-  padding: 0 24px;
-  height: 64px;
+  padding: 0 24px; height: 64px;
   box-shadow: var(--shadow-sm);
 }
-
 .logo-area {
   display: flex; align-items: center; gap: 12px;
-  padding-right: 32px;
-  border-right: 1px solid var(--border);
-  margin-right: 8px;
+  padding-right: 32px; border-right: 1px solid var(--border); margin-right: 8px;
 }
-
 .logo-icon {
   width: 40px; height: 40px;
   background: linear-gradient(135deg, var(--g400), var(--g600));
   border-radius: var(--r-md);
   display: flex; align-items: center; justify-content: center;
-  font-size: 20px;
-  box-shadow: var(--shadow-sm);
+  font-size: 20px; box-shadow: var(--shadow-sm);
 }
-
-.logo-name {
-  font-family: 'Google Sans', sans-serif;
-  font-size: 20px; font-weight: 600;
-  color: var(--txt);
-  letter-spacing: -.3px;
-}
-
+.logo-name { font-family: 'Google Sans', sans-serif; font-size: 20px; font-weight: 600; color: var(--txt); letter-spacing: -.3px; }
 .logo-name span { color: var(--primary); }
-
 .topbar-spacer { flex: 1; }
-
 .api-pill {
   display: flex; align-items: center; gap: 6px;
-  padding: 6px 14px;
-  border-radius: var(--r-full);
-  font-size: 12px;
-  font-family: 'Google Sans', sans-serif;
-  font-weight: 500;
-  cursor: default;
-  transition: all .2s;
+  padding: 6px 14px; border-radius: var(--r-full);
+  font-size: 12px; font-family: 'Google Sans', sans-serif; font-weight: 500;
+  cursor: default; transition: all .2s;
 }
-
-.api-pill.on {
-  background: var(--primary-light);
-  color: var(--g700);
-  border: 1px solid var(--g200);
-}
-
-.api-pill.off {
-  background: var(--amber-bg);
-  color: #7a4f00;
-  border: 1px solid #fad99c;
-}
-
-.dot {
-  width: 7px; height: 7px;
-  border-radius: 50%;
-}
-
+.api-pill.on { background: var(--primary-light); color: var(--g700); border: 1px solid var(--g200); }
+.api-pill.off { background: var(--amber-bg); color: #7a4f00; border: 1px solid #fad99c; }
+.dot { width: 7px; height: 7px; border-radius: 50%; }
 .api-pill.on .dot { background: var(--primary); }
 .api-pill.off .dot { background: var(--amber); }
 
-/* ── NAV ── */
 .nav {
-  display: flex;
-  background: var(--surface);
+  display: flex; background: var(--surface);
   border-bottom: 1px solid var(--border);
-  padding: 0 24px;
-  gap: 0;
+  padding: 0 24px; gap: 0;
 }
-
 .nav-btn {
   display: flex; align-items: center; gap: 8px;
   padding: 0 20px; height: 48px;
-  font-family: 'Google Sans', sans-serif;
-  font-size: 13px; font-weight: 500;
-  color: var(--txt3);
-  border: none; background: none; cursor: pointer;
-  border-bottom: 3px solid transparent;
-  transition: all .15s; white-space: nowrap;
-  position: relative;
+  font-family: 'Google Sans', sans-serif; font-size: 13px; font-weight: 500;
+  color: var(--txt3); border: none; background: none; cursor: pointer;
+  border-bottom: 3px solid transparent; transition: all .15s; white-space: nowrap;
 }
-
 .nav-btn:hover { color: var(--primary); background: var(--primary-hover); }
 .nav-btn.on { color: var(--primary); border-bottom-color: var(--primary); }
-
 .nav-badge {
-  background: var(--primary);
-  color: #fff;
+  background: var(--primary); color: #fff;
   font-size: 10px; font-weight: 600;
-  padding: 1px 6px;
-  border-radius: var(--r-full);
-  line-height: 16px;
+  padding: 1px 6px; border-radius: var(--r-full); line-height: 16px;
 }
 
-/* ── LAYOUT ── */
 .page { max-width: 1040px; margin: 0 auto; padding: 28px 24px; }
 .panel { display: none; }
 .panel.on { display: block; animation: fadeUp .2s ease; }
 @keyframes fadeUp { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:translateY(0); } }
 
-/* ── CARDS ── */
 .card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--r-lg);
-  padding: 24px;
-  box-shadow: var(--shadow-sm);
-  margin-bottom: 20px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r-lg); padding: 24px;
+  box-shadow: var(--shadow-sm); margin-bottom: 20px;
 }
-
-.card-header {
-  display: flex; align-items: center; gap: 10px;
-  margin-bottom: 20px;
-}
-
+.card-header { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
 .card-icon {
-  width: 36px; height: 36px;
-  border-radius: var(--r-sm);
+  width: 36px; height: 36px; border-radius: var(--r-sm);
   background: var(--primary-light);
   display: flex; align-items: center; justify-content: center;
-  font-size: 18px;
-  flex-shrink: 0;
+  font-size: 18px; flex-shrink: 0;
 }
+.card-title { font-family: 'Google Sans', sans-serif; font-size: 15px; font-weight: 600; color: var(--txt); }
+.card-sub { font-size: 12px; color: var(--txt3); margin-top: 1px; }
 
-.card-title {
-  font-family: 'Google Sans', sans-serif;
-  font-size: 15px; font-weight: 600;
-  color: var(--txt);
-}
-
-.card-sub {
-  font-size: 12px; color: var(--txt3);
-  margin-top: 1px;
-}
-
-/* ── TWO COLUMN ── */
-.two-col {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-}
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 @media(max-width:720px) { .two-col { grid-template-columns: 1fr; } }
 
-/* ── UPLOAD ZONE ── */
 .upzone {
-  border: 2px dashed var(--border2);
-  border-radius: var(--r-lg);
-  padding: 40px 20px;
-  text-align: center;
-  cursor: pointer;
-  transition: all .2s;
-  background: var(--g50);
+  border: 2px dashed var(--border2); border-radius: var(--r-lg);
+  padding: 40px 20px; text-align: center; cursor: pointer;
+  transition: all .2s; background: var(--g50);
 }
-
-.upzone:hover, .upzone.drag {
-  border-color: var(--primary);
-  background: var(--primary-light);
-}
-
+.upzone:hover, .upzone.drag { border-color: var(--primary); background: var(--primary-light); }
 .upzone-icon { font-size: 40px; display: block; margin-bottom: 12px; }
-
-.upzone-title {
-  font-family: 'Google Sans', sans-serif;
-  font-size: 15px; font-weight: 500;
-  color: var(--txt2);
-  margin-bottom: 4px;
-}
-
+.upzone-title { font-family: 'Google Sans', sans-serif; font-size: 15px; font-weight: 500; color: var(--txt2); margin-bottom: 4px; }
 .upzone-sub { font-size: 12px; color: var(--txt3); }
 .upzone-sub b { color: var(--primary); }
-
-.prevwrap {
-  position: relative;
-  border-radius: var(--r-md);
-  overflow: hidden;
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow-sm);
-}
-
+.prevwrap { position: relative; border-radius: var(--r-md); overflow: hidden; border: 1px solid var(--border); box-shadow: var(--shadow-sm); }
 .prevwrap img { width: 100%; max-height: 200px; object-fit: cover; display: block; }
-
 .prevclear {
   position: absolute; top: 8px; right: 8px;
-  background: rgba(255,255,255,.9);
-  border: 1px solid var(--border);
-  border-radius: var(--r-full);
-  width: 28px; height: 28px;
+  background: rgba(255,255,255,.9); border: 1px solid var(--border);
+  border-radius: var(--r-full); width: 28px; height: 28px;
   cursor: pointer; font-size: 13px;
   display: flex; align-items: center; justify-content: center;
-  color: var(--txt2); box-shadow: var(--shadow-sm);
-  transition: all .15s;
+  color: var(--txt2); box-shadow: var(--shadow-sm); transition: all .15s;
 }
-
 .prevclear:hover { background: var(--red-bg); color: var(--red); }
 
-/* ── FORM ── */
 .fgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .fg { display: flex; flex-direction: column; gap: 4px; }
 .fg.s2 { grid-column: 1/-1; }
-
-.fl {
-  font-size: 11px; font-weight: 500;
-  color: var(--txt3);
-  letter-spacing: .3px;
-  text-transform: uppercase;
-}
-
+.fl { font-size: 11px; font-weight: 500; color: var(--txt3); letter-spacing: .3px; text-transform: uppercase; }
 .fi {
-  background: var(--surface);
-  border: 1.5px solid var(--border2);
-  border-radius: var(--r-sm);
-  padding: 10px 14px;
-  font-family: 'Noto Sans TC', sans-serif;
-  font-size: 13px; color: var(--txt);
-  outline: none; width: 100%;
-  transition: border-color .15s, box-shadow .15s;
+  background: var(--surface); border: 1.5px solid var(--border2);
+  border-radius: var(--r-sm); padding: 10px 14px;
+  font-family: 'Noto Sans TC', sans-serif; font-size: 13px; color: var(--txt);
+  outline: none; width: 100%; transition: border-color .15s, box-shadow .15s;
 }
-
-.fi:focus {
-  border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(61,145,64,.12);
-}
-
+.fi:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(61,145,64,.12); }
 .fi::placeholder { color: var(--txt4); }
 select.fi { cursor: pointer; }
 
-/* ── BUTTONS ── */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-  padding: 9px 20px;
-  border-radius: var(--r-full);
-  border: none; cursor: pointer;
-  font-family: 'Google Sans', sans-serif;
-  font-size: 13px; font-weight: 500;
-  transition: all .15s; white-space: nowrap;
-  letter-spacing: .1px;
+  padding: 9px 20px; border-radius: var(--r-full); border: none; cursor: pointer;
+  font-family: 'Google Sans', sans-serif; font-size: 13px; font-weight: 500;
+  transition: all .15s; white-space: nowrap; letter-spacing: .1px;
 }
-
 .btn:disabled { opacity: .45; cursor: not-allowed; }
-
-.btn-primary {
-  background: var(--primary);
-  color: #fff;
-  box-shadow: var(--shadow-sm);
-}
-.btn-primary:hover:not(:disabled) {
-  background: var(--primary-dark);
-  box-shadow: var(--shadow-md);
-}
-
-.btn-tonal {
-  background: var(--primary-light);
-  color: var(--g700);
-}
+.btn-primary { background: var(--primary); color: #fff; box-shadow: var(--shadow-sm); }
+.btn-primary:hover:not(:disabled) { background: var(--primary-dark); box-shadow: var(--shadow-md); }
+.btn-tonal { background: var(--primary-light); color: var(--g700); }
 .btn-tonal:hover:not(:disabled) { background: var(--g200); }
-
-.btn-outlined {
-  background: transparent;
-  color: var(--primary);
-  border: 1.5px solid var(--border2);
-}
-.btn-outlined:hover:not(:disabled) {
-  background: var(--primary-hover);
-  border-color: var(--primary);
-}
-
-.btn-text {
-  background: transparent;
-  color: var(--primary);
-  padding: 9px 14px;
-}
+.btn-outlined { background: transparent; color: var(--primary); border: 1.5px solid var(--border2); }
+.btn-outlined:hover:not(:disabled) { background: var(--primary-hover); border-color: var(--primary); }
+.btn-text { background: transparent; color: var(--primary); padding: 9px 14px; }
 .btn-text:hover { background: var(--primary-hover); }
-
-.btn-danger {
-  background: transparent;
-  color: var(--red);
-  border: 1.5px solid #f5c6c3;
-}
+.btn-danger { background: transparent; color: var(--red); border: 1.5px solid #f5c6c3; }
 .btn-danger:hover:not(:disabled) { background: var(--red-bg); }
-
 .btn-full { width: 100%; padding: 11px 20px; font-size: 14px; border-radius: var(--r-md); }
 .brow { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 
-/* ── STATUS ── */
 .st {
   display: none; align-items: center; gap: 9px;
-  padding: 10px 16px;
-  border-radius: var(--r-sm);
+  padding: 10px 16px; border-radius: var(--r-sm);
   font-size: 13px; margin-top: 10px;
 }
 .st.show { display: flex; }
 .st.loading { background: var(--amber-bg); color: #7a4f00; border: 1px solid #fad99c; }
 .st.ok { background: var(--primary-light); color: var(--g700); border: 1px solid var(--g200); }
 .st.err { background: var(--red-bg); color: var(--red); border: 1px solid #f5c6c3; }
-
 .spin {
-  width: 14px; height: 14px;
-  border: 2px solid currentColor;
-  border-top-color: transparent;
-  border-radius: 50%;
-  animation: spin .7s linear infinite;
-  flex-shrink: 0;
+  width: 14px; height: 14px; border: 2px solid currentColor;
+  border-top-color: transparent; border-radius: 50%;
+  animation: spin .7s linear infinite; flex-shrink: 0;
 }
 @keyframes spin { to { transform: rotate(360deg); } }
 
-/* ── DIVIDER ── */
 .divider { height: 1px; background: var(--border); margin: 20px 0; }
 
-/* ── TABLE ── */
 .tbl-wrap { overflow-x: auto; border-radius: var(--r-md); border: 1px solid var(--border); }
 .tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
 .tbl th {
   text-align: left; padding: 11px 16px;
-  font-family: 'Google Sans', sans-serif;
-  font-size: 11px; font-weight: 600;
-  color: var(--txt3); text-transform: uppercase;
-  letter-spacing: .5px;
-  background: var(--g50);
-  border-bottom: 1px solid var(--border);
+  font-family: 'Google Sans', sans-serif; font-size: 11px; font-weight: 600;
+  color: var(--txt3); text-transform: uppercase; letter-spacing: .5px;
+  background: var(--g50); border-bottom: 1px solid var(--border);
 }
 .tbl td { padding: 12px 16px; border-bottom: 1px solid var(--border); vertical-align: middle; }
 .tbl tr:last-child td { border-bottom: none; }
@@ -388,115 +207,71 @@ select.fi { cursor: pointer; }
 .td-name { font-family: 'Google Sans', sans-serif; font-size: 14px; font-weight: 500; color: var(--txt); }
 .td-sub { color: var(--txt3); font-size: 12px; }
 
-/* ── CHIP ── */
 .chip {
   display: inline-flex; align-items: center;
   padding: 2px 10px; border-radius: var(--r-full);
   font-size: 11px; font-weight: 500;
-  background: var(--primary-light); color: var(--g700);
-  border: 1px solid var(--g200);
+  background: var(--primary-light); color: var(--g700); border: 1px solid var(--g200);
 }
 
-/* ── CONFIRM BOX ── */
 .confirm-card {
-  background: var(--g50);
-  border: 1.5px solid var(--g200);
-  border-radius: var(--r-lg);
-  padding: 20px 24px;
-  margin-top: 16px;
+  background: var(--g50); border: 1.5px solid var(--g200);
+  border-radius: var(--r-lg); padding: 20px 24px; margin-top: 16px;
 }
-
-.confirm-card h4 {
-  font-family: 'Google Sans', sans-serif;
-  font-size: 15px; font-weight: 600;
-  color: var(--txt); margin-bottom: 6px;
-}
-
+.confirm-card h4 { font-family: 'Google Sans', sans-serif; font-size: 15px; font-weight: 600; color: var(--txt); margin-bottom: 6px; }
 .confirm-card p { font-size: 13px; color: var(--txt2); line-height: 1.7; margin-bottom: 14px; }
-
 .query-preview {
-  background: var(--surface);
-  border: 1px solid var(--border2);
-  border-radius: var(--r-sm);
-  padding: 10px 14px;
-  font-size: 13px; font-weight: 500;
-  color: var(--primary);
-  margin-bottom: 16px;
+  background: var(--surface); border: 1px solid var(--border2);
+  border-radius: var(--r-sm); padding: 10px 14px;
+  font-size: 13px; font-weight: 500; color: var(--primary); margin-bottom: 16px;
 }
 
-/* ── EMPTY ── */
-.empty {
-  text-align: center;
-  padding: 56px 20px;
-  color: var(--txt4);
-}
+.empty { text-align: center; padding: 56px 20px; color: var(--txt4); }
 .empty .ei { font-size: 48px; display: block; margin-bottom: 14px; opacity: .7; }
 .empty h3 { font-family: 'Google Sans', sans-serif; font-size: 18px; color: var(--txt3); margin-bottom: 6px; }
 .empty p { font-size: 13px; color: var(--txt4); }
 
-/* ── SETTINGS ── */
 .setting-section { margin-bottom: 28px; }
 .section-title {
-  font-family: 'Google Sans', sans-serif;
-  font-size: 13px; font-weight: 600;
-  color: var(--txt3); text-transform: uppercase;
-  letter-spacing: .8px; margin-bottom: 12px;
+  font-family: 'Google Sans', sans-serif; font-size: 13px; font-weight: 600;
+  color: var(--txt3); text-transform: uppercase; letter-spacing: .8px; margin-bottom: 12px;
   display: flex; align-items: center; gap: 10px;
 }
 .section-title::after { content:''; flex:1; height:1px; background:var(--border); }
 
 pre.codeblock {
-  background: #f8faf8;
-  border: 1px solid var(--border2);
-  border-radius: var(--r-md);
-  padding: 16px 18px;
-  font-family: 'Google Sans Mono', 'Courier New', monospace;
-  font-size: 11.5px; color: #1e5c20;
-  overflow-x: auto; line-height: 1.7;
-  margin: 12px 0;
-  white-space: pre-wrap;
+  background: #f8faf8; border: 1px solid var(--border2); border-radius: var(--r-md);
+  padding: 16px 18px; font-family: 'Google Sans Mono', 'Courier New', monospace;
+  font-size: 11.5px; color: #1e5c20; overflow-x: auto; line-height: 1.7;
+  margin: 12px 0; white-space: pre-wrap;
 }
-
 .step-item {
-  display: flex; gap: 12px;
-  padding: 10px 0;
+  display: flex; gap: 12px; padding: 10px 0;
   border-bottom: 1px solid var(--border);
-  font-size: 13px; color: var(--txt2);
-  align-items: flex-start;
-  line-height: 1.6;
+  font-size: 13px; color: var(--txt2); align-items: flex-start; line-height: 1.6;
 }
 .step-item:last-child { border-bottom: none; }
-
 .step-num {
-  width: 24px; height: 24px;
-  background: var(--primary-light);
-  border: 1.5px solid var(--g300);
-  border-radius: 50%;
+  width: 24px; height: 24px; background: var(--primary-light);
+  border: 1.5px solid var(--g300); border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
-  font-family: 'Google Sans', sans-serif;
-  font-size: 11px; font-weight: 600;
-  color: var(--g700);
-  flex-shrink: 0; margin-top: 1px;
+  font-family: 'Google Sans', sans-serif; font-size: 11px; font-weight: 600;
+  color: var(--g700); flex-shrink: 0; margin-top: 1px;
 }
-
-.hint {
-  font-size: 11px; color: var(--txt4);
-  margin-top: 4px; line-height: 1.6;
-}
-
+.hint { font-size: 11px; color: var(--txt4); margin-top: 4px; line-height: 1.6; }
 a { color: var(--primary); }
 a:hover { color: var(--primary-dark); }
 
-/* ── TOOLBAR ── */
-.toolbar {
-  display: flex; align-items: center; gap: 10px;
-  margin-bottom: 20px;
-}
+.toolbar { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+.toolbar-title { font-family: 'Google Sans', sans-serif; font-size: 18px; font-weight: 600; color: var(--txt); flex: 1; }
 
-.toolbar-title {
+/* Google badge */
+.google-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: #e8f0fe; color: #1a73e8;
+  border: 1px solid #c5d8fb; border-radius: var(--r-full);
+  padding: 4px 12px; font-size: 12px; font-weight: 500;
   font-family: 'Google Sans', sans-serif;
-  font-size: 18px; font-weight: 600;
-  color: var(--txt); flex: 1;
 }
 </style>
 </head>
@@ -524,21 +299,21 @@ a:hover { color: var(--primary-dark); }
   <button class="nav-btn" data-tab="settings">⚙️ 設定</button>
 </div>
 
-</div>
-
 <!-- ════════════════ GUIDE PANEL ════════════════ -->
 <div class="page">
 <div class="panel on" id="panel-guide">
   <div style="max-width:720px;margin:0 auto">
-
-    <!-- Welcome -->
     <div style="background:var(--primary);border-radius:20px;padding:36px 32px;margin-bottom:24px;color:#fff;position:relative;overflow:hidden">
       <div style="position:absolute;right:-20px;top:-20px;font-size:120px;opacity:.1">📇</div>
       <div style="font-size:28px;font-weight:700;margin-bottom:8px">歡迎使用名片管家 👋</div>
       <div style="font-size:16px;opacity:.9;line-height:1.7">這個工具幫助您把名片資料整理好，<br>存到電腦、匯入手機聯絡人，還能搜尋 LinkedIn。</div>
+      <div style="margin-top:16px">
+        <span class="google-badge" style="background:rgba(255,255,255,.2);color:#fff;border-color:rgba(255,255,255,.3)">
+          🔍 Google Cloud Vision AI 驅動
+        </span>
+      </div>
     </div>
 
-    <!-- What can it do -->
     <div style="background:#fff;border:1px solid var(--border);border-radius:16px;padding:28px;margin-bottom:20px">
       <div style="font-size:20px;font-weight:700;color:var(--txt);margin-bottom:20px">📌 這個工具可以做什麼？</div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
@@ -561,11 +336,9 @@ a:hover { color: var(--primary-dark); }
       </div>
     </div>
 
-    <!-- Step by step -->
     <div style="background:#fff;border:1px solid var(--border);border-radius:16px;padding:28px;margin-bottom:20px">
       <div style="font-size:20px;font-weight:700;color:var(--txt);margin-bottom:24px">🪜 完整使用步驟</div>
 
-      <!-- Step 1 -->
       <div style="display:flex;gap:16px;margin-bottom:28px;align-items:flex-start">
         <div style="width:44px;height:44px;background:var(--primary);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;flex-shrink:0">1</div>
         <div style="flex:1">
@@ -577,7 +350,6 @@ a:hover { color: var(--primary-dark); }
         </div>
       </div>
 
-      <!-- Step 2 -->
       <div style="display:flex;gap:16px;margin-bottom:28px;align-items:flex-start">
         <div style="width:44px;height:44px;background:var(--primary);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;flex-shrink:0">2</div>
         <div style="flex:1">
@@ -591,30 +363,24 @@ a:hover { color: var(--primary-dark); }
             <div style="background:var(--surface2);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--txt2)">📱 <strong>手機</strong>：行動電話</div>
             <div style="background:var(--surface2);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--txt2)">✉️ <strong>Email</strong>：電子郵件</div>
           </div>
-          <div style="background:#fff8e1;border:1px solid #ffe082;border-radius:8px;padding:12px 14px;margin-top:10px;font-size:13px;color:#7a5c00">
-            💡 <strong>小提示：</strong>不是每個欄位都要填，填寫你需要的就好，其他可以空白。
-          </div>
         </div>
       </div>
 
-      <!-- Step 3 -->
       <div style="display:flex;gap:16px;margin-bottom:28px;align-items:flex-start">
         <div style="width:44px;height:44px;background:var(--primary);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;flex-shrink:0">3</div>
         <div style="flex:1">
           <div style="font-size:17px;font-weight:700;color:var(--txt);margin-bottom:6px">點擊「💾 儲存名片庫」</div>
-          <div style="font-size:14px;color:var(--txt2);line-height:1.8">資料會儲存在這台電腦的瀏覽器裡，下次打開還在。<br>所有儲存的名片可以在「📋 名片庫」頁面查看。</div>
+          <div style="font-size:14px;color:var(--txt2);line-height:1.8">資料會儲存在這台電腦的瀏覽器裡，下次打開還在。</div>
           <div style="background:#e8f5e9;border:1px solid #a5d6a7;border-radius:8px;padding:12px 14px;margin-top:10px;font-size:13px;color:#1b5e20">
             ✅ 出現綠色訊息「已儲存至名片庫」就代表成功了！
           </div>
         </div>
       </div>
 
-      <!-- Step 4 -->
       <div style="display:flex;gap:16px;margin-bottom:28px;align-items:flex-start">
         <div style="width:44px;height:44px;background:var(--primary);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;flex-shrink:0">4</div>
         <div style="flex:1">
           <div style="font-size:17px;font-weight:700;color:var(--txt);margin-bottom:6px">點擊「📥 匯出聯絡人」存入手機</div>
-          <div style="font-size:14px;color:var(--txt2);line-height:1.8">會自動下載一個 .vcf 檔案，接著：</div>
           <div style="margin-top:12px;display:flex;flex-direction:column;gap:8px">
             <div style="display:flex;gap:10px;align-items:center;background:var(--surface2);border-radius:8px;padding:10px 14px;font-size:13px;color:var(--txt2)">
               <span style="background:var(--primary);color:#fff;border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0">①</span>
@@ -628,70 +394,40 @@ a:hover { color: var(--primary-dark); }
               <span style="background:var(--primary);color:#fff;border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0">③</span>
               選擇剛才下載的 .vcf 檔案，點「<strong>匯入</strong>」
             </div>
-            <div style="display:flex;gap:10px;align-items:center;background:var(--surface2);border-radius:8px;padding:10px 14px;font-size:13px;color:var(--txt2)">
-              <span style="background:var(--primary);color:#fff;border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0">④</span>
-              手機打開聯絡人 app 就能看到這位聯絡人了！
-            </div>
           </div>
         </div>
       </div>
 
-      <!-- Step 5 -->
       <div style="display:flex;gap:16px;align-items:flex-start">
         <div style="width:44px;height:44px;background:var(--primary);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;flex-shrink:0">5</div>
         <div style="flex:1">
           <div style="font-size:17px;font-weight:700;color:var(--txt);margin-bottom:6px">（選用）搜尋 LinkedIn 加好友</div>
-          <div style="font-size:14px;color:var(--txt2);line-height:1.8">點上方「🔗 LinkedIn」頁面：</div>
-          <div style="margin-top:12px;display:flex;flex-direction:column;gap:8px">
-            <div style="display:flex;gap:10px;align-items:center;background:var(--surface2);border-radius:8px;padding:10px 14px;font-size:13px;color:var(--txt2)">
-              <span style="background:var(--primary);color:#fff;border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0">①</span>
-              從下拉選單選擇已儲存的聯絡人，或自行輸入姓名
-            </div>
-            <div style="display:flex;gap:10px;align-items:center;background:var(--surface2);border-radius:8px;padding:10px 14px;font-size:13px;color:var(--txt2)">
-              <span style="background:var(--primary);color:#fff;border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0">②</span>
-              確認搜尋關鍵字後點「確認，開啟 LinkedIn」
-            </div>
-            <div style="display:flex;gap:10px;align-items:center;background:var(--surface2);border-radius:8px;padding:10px 14px;font-size:13px;color:var(--txt2)">
-              <span style="background:var(--primary);color:#fff;border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0">③</span>
-              新分頁會開啟 LinkedIn 搜尋結果，找到對方後點「Connect」
-            </div>
-          </div>
+          <div style="font-size:14px;color:var(--txt2);line-height:1.8">點上方「🔗 LinkedIn」頁面，選擇聯絡人後確認開啟搜尋。</div>
         </div>
       </div>
     </div>
 
-    <!-- FAQ -->
     <div style="background:#fff;border:1px solid var(--border);border-radius:16px;padding:28px;margin-bottom:20px">
       <div style="font-size:20px;font-weight:700;color:var(--txt);margin-bottom:20px">❓ 常見問題</div>
-
       <div style="margin-bottom:18px;padding-bottom:18px;border-bottom:1px solid var(--border)">
         <div style="font-size:15px;font-weight:600;color:var(--txt);margin-bottom:6px">Q：關掉瀏覽器後資料還在嗎？</div>
-        <div style="font-size:14px;color:var(--txt2);line-height:1.7">✅ 在！資料存在這台電腦的瀏覽器裡，只要不清除瀏覽器資料就不會消失。<br>但換另一台電腦就看不到，建議定期用「匯出 CSV」功能備份。</div>
+        <div style="font-size:14px;color:var(--txt2);line-height:1.7">✅ 在！資料存在這台電腦的瀏覽器裡，只要不清除瀏覽器資料就不會消失。建議定期用「匯出 CSV」功能備份。</div>
       </div>
-
       <div style="margin-bottom:18px;padding-bottom:18px;border-bottom:1px solid var(--border)">
-        <div style="font-size:15px;font-weight:600;color:var(--txt);margin-bottom:6px">Q：.vcf 檔案是什麼？</div>
-        <div style="font-size:14px;color:var(--txt2);line-height:1.7">📱 .vcf 是「電子名片」格式，手機和電腦的聯絡人 app 都可以直接讀取。匯入 Google 聯絡人後，手機也會同步顯示。</div>
+        <div style="font-size:15px;font-weight:600;color:var(--txt);margin-bottom:6px">Q：Google Vision API 費用？</div>
+        <div style="font-size:14px;color:var(--txt2);line-height:1.7">💰 每月前 1,000 次辨識完全免費，超過後每 1,000 次約 $1.5 USD。一般個人使用幾乎不會超過免費額度。</div>
       </div>
-
-      <div style="margin-bottom:18px;padding-bottom:18px;border-bottom:1px solid var(--border)">
-        <div style="font-size:15px;font-weight:600;color:var(--txt);margin-bottom:6px">Q：CSV 是什麼？什麼時候用？</div>
-        <div style="font-size:14px;color:var(--txt2);line-height:1.7">📊 CSV 是可以用 Excel 或 Google 試算表打開的表格檔案。建議每隔一段時間「匯出 CSV」備份所有名片資料，以防資料遺失。</div>
-      </div>
-
       <div>
-        <div style="font-size:15px;font-weight:600;color:var(--txt);margin-bottom:6px">Q：什麼是 LinkedIn？</div>
-        <div style="font-size:14px;color:var(--txt2);line-height:1.7">💼 LinkedIn 是職場社交網站，類似 Facebook 但主要用於工作交流。可以在上面找到對方的公司職位、工作經歷，並申請加為人脈。</div>
+        <div style="font-size:15px;font-weight:600;color:var(--txt);margin-bottom:6px">Q：CSV 是什麼？什麼時候用？</div>
+        <div style="font-size:14px;color:var(--txt2);line-height:1.7">📊 CSV 是可以用 Excel 或 Google 試算表打開的表格檔案。建議每隔一段時間「匯出 CSV」備份所有名片資料。</div>
       </div>
     </div>
 
-    <!-- Start button -->
     <div style="text-align:center;padding:8px 0 32px">
       <button onclick="switchTab('scan')" style="background:var(--primary);color:#fff;border:none;border-radius:50px;padding:16px 48px;font-size:17px;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(61,145,64,.4);font-family:inherit">
         ✅ 了解了，開始使用 →
       </button>
     </div>
-
   </div>
 </div>
 </div>
@@ -700,8 +436,6 @@ a:hover { color: var(--primary-dark); }
 <div class="page">
 <div class="panel" id="panel-scan">
   <div class="two-col">
-
-    <!-- Left: Upload -->
     <div>
       <div class="card">
         <div class="card-header">
@@ -730,14 +464,13 @@ a:hover { color: var(--primary-dark); }
             <span id="scanBtnTxt">🔍 AI 辨識名片</span>
           </button>
           <p class="hint" id="scanHint" style="text-align:center;margin-top:8px">
-            請先至「設定」輸入 API Key 啟用 AI 辨識
+            請先至「設定」輸入 Google Vision API Key 啟用 AI 辨識
           </p>
         </div>
         <div class="st" id="scanSt"></div>
       </div>
     </div>
 
-    <!-- Right: Form -->
     <div>
       <div class="card">
         <div class="card-header">
@@ -776,7 +509,6 @@ a:hover { color: var(--primary-dark); }
         </div>
       </div>
     </div>
-
   </div>
 </div>
 
@@ -847,19 +579,37 @@ a:hover { color: var(--primary-dark); }
           <div class="card-icon">🔑</div>
           <div>
             <div class="card-title">AI 辨識設定</div>
-            <div class="card-sub">Anthropic API Key（選填）</div>
+            <div class="card-sub">Google Cloud Vision API Key</div>
           </div>
         </div>
 
-        <p style="font-size:13px;color:var(--txt2);line-height:1.7;margin-bottom:16px">
-          設定後可在網頁直接上傳名片圖片讓 AI 自動辨識。<br>
-          沒有 Key 仍可手動輸入，其他功能完全正常。<br><br>
-          <a href="https://console.anthropic.com" target="_blank">免費申請 →</a>　新帳號有 <b style="color:var(--primary)">$5 免費額度</b>，約可辨識 500～1000 張名片。
-        </p>
+        <!-- Google Vision 說明 -->
+        <div style="background:#e8f0fe;border:1px solid #c5d8fb;border-radius:12px;padding:16px 18px;margin-bottom:18px">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+            <span style="font-size:18px">🔍</span>
+            <strong style="color:#1a73e8;font-family:'Google Sans',sans-serif">Google Cloud Vision API</strong>
+          </div>
+          <div style="font-size:13px;color:#174ea6;line-height:1.7">
+            每月前 <strong>1,000 次免費</strong>，超過後每千次約 $1.5 USD。<br>
+            一般個人使用幾乎不會超過免費額度。<br><br>
+            <a href="https://console.cloud.google.com/apis/library/vision.googleapis.com" target="_blank" style="color:#1a73e8">前往啟用 Vision API →</a>
+            &nbsp;&nbsp;
+            <a href="https://console.cloud.google.com/apis/credentials" target="_blank" style="color:#1a73e8">建立 API 金鑰 →</a>
+          </div>
+        </div>
+
+        <!-- 取得 API Key 步驟 -->
+        <div style="margin-bottom:18px">
+          <div class="fl" style="margin-bottom:10px">取得步驟</div>
+          <div class="step-item"><span class="step-num">1</span>前往 <a href="https://console.cloud.google.com" target="_blank">console.cloud.google.com</a>，建立或選擇專案</div>
+          <div class="step-item"><span class="step-num">2</span>搜尋「Cloud Vision API」→ 點「啟用」</div>
+          <div class="step-item"><span class="step-num">3</span>左側選單點「憑證」→「＋ 建立憑證」→「<strong>API 金鑰</strong>」</div>
+          <div class="step-item"><span class="step-num">4</span>複製產生的 Key（格式：AIzaSy...），貼到下方欄位</div>
+        </div>
 
         <div class="fg" style="margin-bottom:14px">
-          <div class="fl">Anthropic API Key</div>
-          <input type="password" class="fi" id="apiKeyInput" placeholder="sk-ant-...">
+          <div class="fl">Google Vision API Key</div>
+          <input type="password" class="fi" id="apiKeyInput" placeholder="AIzaSy...">
           <div class="hint">Key 僅儲存在本機瀏覽器，不會上傳至任何伺服器</div>
         </div>
 
@@ -873,9 +623,7 @@ a:hover { color: var(--primary-dark); }
       <div class="card">
         <div class="card-header">
           <div class="card-icon">📥</div>
-          <div>
-            <div class="card-title">匯入 Google 聯絡人</div>
-          </div>
+          <div><div class="card-title">匯入 Google 聯絡人</div></div>
         </div>
         <div class="step-item"><span class="step-num">1</span>在「掃描 / 輸入」頁面點「📥 匯出聯絡人」下載 .vcf 檔</div>
         <div class="step-item"><span class="step-num">2</span>開啟 <a href="https://contacts.google.com" target="_blank">contacts.google.com</a></div>
@@ -892,13 +640,11 @@ a:hover { color: var(--primary-dark); }
             <div class="card-sub">設定後點「寫入試算表」自動新增一列</div>
           </div>
         </div>
-
         <div class="step-item"><span class="step-num">1</span>開啟 Google 試算表 → 上方選單「擴充功能 → Apps Script」</div>
         <div class="step-item"><span class="step-num">2</span>刪除預設程式碼，貼上下方程式碼</div>
         <div class="step-item"><span class="step-num">3</span>點「部署 → 新增部署作業 → 網頁應用程式」</div>
         <div class="step-item"><span class="step-num">4</span>執行身分：我自己；存取權限：所有人 → 部署</div>
         <div class="step-item"><span class="step-num">5</span>複製 Web App 網址，貼到「掃描 / 輸入」頁面的 URL 欄位</div>
-
         <pre class="codeblock" id="scriptCode">function doPost(e) {
   try {
     var sheet = SpreadsheetApp.getActiveSpreadsheet()
@@ -930,7 +676,6 @@ a:hover { color: var(--primary-dark); }
         <button class="btn btn-outlined" id="copyScriptBtn">📋 複製程式碼</button>
       </div>
     </div>
-
   </div>
 </div>
 
@@ -957,7 +702,6 @@ function switchTab(id) {
   if (panel) panel.classList.add('on');
   if (id === 'linkedin') fillLiSelect();
 }
-
 document.querySelectorAll('.nav-btn').forEach(btn => {
   btn.addEventListener('click', () => switchTab(btn.dataset.tab));
 });
@@ -965,7 +709,7 @@ document.querySelectorAll('.nav-btn').forEach(btn => {
 // ════════════════════════════════════════
 // API KEY
 // ════════════════════════════════════════
-function getKey() { return localStorage.getItem('bcm_key') || ''; }
+function getKey() { return localStorage.getItem('bcm_gvision_key') || ''; }
 
 function updateKeyUI() {
   const key = getKey();
@@ -974,7 +718,7 @@ function updateKeyUI() {
   const hint = document.getElementById('scanHint');
   if (key) {
     badge.className = 'api-pill on';
-    badgeTxt.textContent = 'AI 辨識已啟用';
+    badgeTxt.textContent = 'Google Vision AI 已啟用';
     hint.style.display = 'none';
     if (imgData) document.getElementById('scanBtn').disabled = false;
   } else {
@@ -989,13 +733,13 @@ function updateKeyUI() {
 document.getElementById('saveKeyBtn').addEventListener('click', () => {
   const raw = document.getElementById('apiKeyInput').value.trim();
   if (!raw || raw.startsWith('•')) return showSt('keySt', 'err', '請輸入有效的 API Key');
-  localStorage.setItem('bcm_key', raw);
+  localStorage.setItem('bcm_gvision_key', raw);
   updateKeyUI();
-  showSt('keySt', 'ok', '✓ API Key 已儲存，AI 辨識功能已啟用');
+  showSt('keySt', 'ok', '✓ Google Vision API Key 已儲存，AI 辨識功能已啟用');
 });
 
 document.getElementById('clearKeyBtn').addEventListener('click', () => {
-  localStorage.removeItem('bcm_key');
+  localStorage.removeItem('bcm_gvision_key');
   document.getElementById('apiKeyInput').value = '';
   updateKeyUI();
   showSt('keySt', 'ok', '✓ API Key 已清除');
@@ -1037,42 +781,73 @@ function loadFile(file) {
 }
 
 // ════════════════════════════════════════
-// SCAN
+// SCAN - Google Vision API + AI 解析
 // ════════════════════════════════════════
 document.getElementById('scanBtn').addEventListener('click', async () => {
   const key = getKey();
-  if (!key) return showSt('scanSt', 'err', '請先在「設定」頁面輸入 API Key');
+  if (!key) return showSt('scanSt', 'err', '請先在「設定」頁面輸入 Google Vision API Key');
   if (!imgData) return showSt('scanSt', 'err', '請先上傳名片圖片');
+
   setBtnLoad(true);
-  showSt('scanSt', 'loading', 'Claude 正在辨識名片...');
+  showSt('scanSt', 'loading', '🔍 Google Vision 正在辨識文字...');
+
   try {
     const b64 = imgData.split(',')[1];
-    const res = await fetch('https://api.anthropic.com/v1/messages', {
+
+    // Step 1: Google Vision API 辨識文字
+    const visionRes = await fetch(
+      `https://vision.googleapis.com/v1/images:annotate?key=${key}`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          requests: [{
+            image: { content: b64 },
+            features: [{ type: 'TEXT_DETECTION', maxResults: 1 }]
+          }]
+        })
+      }
+    );
+
+    const visionData = await visionRes.json();
+
+    if (visionData.error) throw new Error('Vision API 錯誤：' + visionData.error.message);
+
+    const rawText = visionData.responses?.[0]?.fullTextAnnotation?.text || '';
+    if (!rawText) throw new Error('無法辨識文字，請確認圖片清晰度');
+
+    showSt('scanSt', 'loading', '🤖 AI 正在整理名片欄位...');
+
+    // Step 2: 用 Anthropic API 解析結構化資料
+    const parseRes = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'x-api-key': key,
         'anthropic-version': '2023-06-01',
         'anthropic-dangerous-direct-browser-access': 'true'
       },
       body: JSON.stringify({
-        model: 'claude-sonnet-4-20250514',
+        model: 'claude-haiku-4-5-20251001',
         max_tokens: 1000,
-        messages: [{ role: 'user', content: [
-          { type: 'image', source: { type: 'base64', media_type: imgMime, data: b64 } },
-          { type: 'text', text: '辨識這張名片，以純 JSON 回傳（欄位不存在回傳空字串）：\n{"name":"姓名","title":"職稱","company":"公司","phone":"辦公室電話","mobile":"手機","email":"Email","website":"網站","address":"地址","notes":"其他如LINE WeChat等"}\n只回傳JSON。' }
-        ]}]
+        messages: [{
+          role: 'user',
+          content: `以下是從名片辨識出的文字，請整理成 JSON 格式（欄位不存在回傳空字串）：\n\n${rawText}\n\n只回傳 JSON，不要其他文字，格式如下：\n{"name":"姓名","title":"職稱","company":"公司","phone":"辦公室電話","mobile":"手機","email":"Email","website":"網站","address":"地址","notes":"其他如LINE WeChat等"}`
+        }]
       })
     });
-    const data = await res.json();
-    if (data.error) throw new Error(data.error.message);
-    const m = data.content[0].text.match(/\{[\s\S]*\}/);
+
+    const parseData = await parseRes.json();
+    if (parseData.error) throw new Error('AI 解析錯誤：' + parseData.error.message);
+
+    const m = parseData.content[0].text.match(/\{[\s\S]*\}/);
     if (!m) throw new Error('無法解析辨識結果');
     setFields(JSON.parse(m[0]));
     showSt('scanSt', 'ok', '✓ 辨識完成！請確認欄位後儲存。');
+
   } catch(err) {
     showSt('scanSt', 'err', '辨識失敗：' + err.message);
   }
+
   setBtnLoad(false);
 });
 
@@ -1197,10 +972,7 @@ function renderRecords() {
     </tr>`).join('') + '</tbody></table></div>';
 }
 
-window.loadRec = function(i) {
-  setFields(records[i]);
-  switchTab('scan');
-};
+window.loadRec = function(i) { setFields(records[i]); switchTab('scan'); };
 window.delRec = function(i) { records.splice(i,1); save(); };
 
 document.getElementById('clearAllBtn').addEventListener('click', () => {
